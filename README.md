@@ -13,6 +13,7 @@
 東京電力エリアの公開データを用いた電力需要予測。
 
 **What I tried**
+
 - LightGBM による時系列予測
 - Lag / Rolling 特徴量、sin / cos による周期特徴量
 - SHAP によるモデル解釈
@@ -27,6 +28,7 @@
 `electricity-demand-forecast` で作成した LightGBM モデルを、Amazon SageMaker の Serverless Endpoint へデプロイ。
 
 **What I tried**
+
 - SageMaker Custom Inference Container の構築
 - `sagemaker-inference` を用いた推論サーバーの実装
 - Apple Silicon 環境からの amd64 コンテナイメージのビルド
@@ -45,6 +47,7 @@ Banking Marketing Dataset を用いた定期預金契約有無の分類予測。
 クラス不均衡データを対象に、複数モデルの比較や前処理の影響を検証。
 
 **What I tried**
+
 - LightGBM / Logistic Regression / SVM による分類
 - `class_weight` によるクラス不均衡への対応
 - `StandardScaler` による特徴量スケーリング
@@ -62,6 +65,7 @@ Banking Marketing Dataset を用いた定期預金契約有無の分類予測。
 Sentence Transformers、ChromaDB、Gemini API を組み合わせ、ベクトル検索と生成 AI を利用した検索システムを構築。
 
 **What I tried**
+
 - Sentence Transformers による Embedding
 - ChromaDB によるベクトル検索
 - Chunking / Top-K Retrieval
@@ -79,6 +83,7 @@ Sentence Transformers、ChromaDB、Gemini API を組み合わせ、ベクトル�
 森林の土地被覆タイプを予測する分類問題を用いて、**学習データ量や特徴量数がモデル性能に与える影響を検証。**
 
 **What I tried**
+
 - LightGBM による多クラス分類
 - 特徴量数・学習データ量を変更したモデル性能の比較
 - ランダムな特徴量選択による複数回実験
@@ -95,6 +100,7 @@ Sentence Transformers、ChromaDB、Gemini API を組み合わせ、ベクトル�
 ポートフォリオの README 群を対象に、通常の RAG と Knowledge Graph RAG で、文書間の関係性を考慮した検索・回答にどのような違いが生じるかを検証。
 
 **What I tried**
+
 - LightRAG による Knowledge Graph RAG の構築
 - Ollama / BGE-M3 によるローカル Embedding
 - Gemini API によるエンティティ・関係抽出および回答生成
@@ -112,6 +118,7 @@ Sentence Transformers、ChromaDB、Gemini API を組み合わせ、ベクトル�
 PyTorch で小規模な Transformer を実装し、正しい計算ルール・偽の計算ルール・ルールのないランダムデータを混ぜたとき、モデルの出力がどのように変化するかを検証。
 
 **What I tried**
+
 - PyTorch による小規模 Transformer の実装
 - Character-level Tokenization
 - Token Embedding / Position Embedding
@@ -130,8 +137,9 @@ PyTorch で小規模な Transformer を実装し、正しい計算ルール・�
 LoRA による追加学習と Prompt Engineering / Few-shot の組み合わせを比較し、キャラクターらしい文章表現と回答品質への影響を検証。
 
 **What I tried**
+
 - Qwen2.5-0.5B-Instruct を用いたキャラクターチャット
-- unsloth/PEFT による LoRA / QLoRA の実装
+- Unsloth / PEFT による LoRA / QLoRA の実装
 - キャラクターごとの発話データを用いた追加学習
 - Base Model / LoRA / Few-shot・Prompt Engineering / LoRA + Few-shot の比較
 - Gemini API を用いた参照条件との比較
@@ -140,11 +148,29 @@ LoRA による追加学習と Prompt Engineering / Few-shot の組み合わせ�
 
 [character-chat-llmへのリンク](./projects/008-character-chat-llm/README.md)
 
+### 9. llm-jailbreak-defence
+
+Guard Model を用いた簡易的な Jailbreak 防御機構を実装し、入力段階での有害性判定が Main LLM の回答に与える影響を検証。
+
+**What I tried**
+
+- Hugging Face Transformers による LLM の実装
+- Granite Guardian による入力テキストの有害性判定
+- Guard Model と Main LLM を組み合わせた入力段階のガード機構
+- ガードなし / ガードありの LLM による回答比較
+- Jailbreak 形式のプロンプトに対する拒否動作の確認
+- 無害な要求を含むプロンプトに対する誤検知（False Positive）の確認
+- Main LLM 自身の拒否応答と Guard Model による拒否を区別して分析
+- 有害な入力への対応と、無害な入力の過剰な拒否という両面から課題を整理
+
+[llm-jailbreak-defenceへのリンク](./projects/009-llm-jailbreak-defence/README.md)
+
 ---
 
 ## Tech Stack
 
 ### Machine Learning
+
 - Python
 - pandas / NumPy
 - scikit-learn
@@ -154,6 +180,7 @@ LoRA による追加学習と Prompt Engineering / Few-shot の組み合わせ�
 - SHAP
 
 ### LLM / RAG
+
 - Hugging Face Transformers
 - PEFT / LoRA / QLoRA
 - Gemini API
@@ -165,8 +192,11 @@ LoRA による追加学習と Prompt Engineering / Few-shot の組み合わせ�
 - Retrieval-Augmented Generation (RAG)
 - Prompt Engineering / Few-shot Learning
 - Transformer / Tokenization / Position Embedding
+- Guard Model / LLM Safety
+- BitsAndBytes
 
 ### MLOps / Cloud
+
 - Docker
 - AWS ECR
 - Amazon SageMaker
@@ -174,6 +204,7 @@ LoRA による追加学習と Prompt Engineering / Few-shot の組み合わせ�
 - CloudWatch
 
 ### Application
+
 - Streamlit
 - FastAPI
 
@@ -190,6 +221,8 @@ LoRA による追加学習と Prompt Engineering / Few-shot の組み合わせ�
 - Transformer / Attention / Sequence Modeling
 - Parameter-Efficient Fine-Tuning (PEFT)
 - RAG / Knowledge Graph RAG
+- Prompt Engineering / Few-shot Learning
+- LLM Safety / Jailbreak Defence
 - Model Deployment / Containerization
 
 ## Notes
