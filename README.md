@@ -165,6 +165,21 @@ Guard Model を用いた簡易的な Jailbreak 防御機構を実装し、入力
 
 [llm-jailbreak-defenceへのリンク](./projects/009-llm-jailbreak-defence/README.md)
 
+### 10. hazard-analysis
+
+駅周辺の洪水浸水想定区域とコンビニ・避難所の位置情報を用いた、GISによるハザード分析。
+
+**What I tried**
+
+- GeoPandasによる行政区域・洪水浸水想定区域の読み込み
+- OpenStreetMapの施設データ（コンビニ・避難所）の取得と読み込み
+- Shapelyを用いたバッファの作成
+- GeoPandasの空間演算による浸水想定区域の抽出
+- 空間インデックスを利用した施設との交差判定・件数集計
+- Foliumによる分析結果の地図表示
+
+[hazard-analysisへのリンク](./projects/010-hazard-analysis/README.md)
+
 ---
 
 ## Tech Stack
@@ -195,6 +210,15 @@ Guard Model を用いた簡易的な Jailbreak 防御機構を実装し、入力
 - Guard Model / LLM Safety
 - BitsAndBytes
 
+### GIS / Geospatial Analysis
+
+- GeoPandas
+- Shapely
+- OSMnx
+- Folium
+- xyzservices
+- Spatial Data Processing / Geospatial Visualization
+
 ### MLOps / Cloud
 
 - Docker
@@ -224,9 +248,12 @@ Guard Model を用いた簡易的な Jailbreak 防御機構を実装し、入力
 - Prompt Engineering / Few-shot Learning
 - LLM Safety / Jailbreak Defence
 - Model Deployment / Containerization
+- GIS / Geospatial Analysis
+- Spatial Analysis / Buffer / Spatial Overlay
+- Flood Hazard Analysis
 
 ## Notes
 
-- Notebook ベースの軽量な実験を中心に運用
-- 技術検証の過程や試行錯誤も一部含む
-- 完成品の公開よりも、技術検証・学習ログ・実験結果の整理を重視
+- Notebook ベースの軽量な実験を中心に運用です。
+- 技術検証の過程や試行錯誤も一部含みます。
+- 完成品の公開よりも、技術検証・学習ログ・実験結果の整理を重視しています。

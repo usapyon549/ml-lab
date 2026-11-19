@@ -2,6 +2,9 @@
 # Portfolio project ignores
 # ========================
 
+# cache系
+**/cache
+
 # LightRAGのstrage
 **/rag_storage
 
