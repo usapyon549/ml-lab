@@ -16,7 +16,8 @@ LLMに対するJailbreak（脱獄）攻撃への簡易的な防御機構を実�
 - 無害な質問・プロンプトに対する誤検知（False Positive）の確認
 - Pandasによる拒否応答の集計  
 
-なお、Jailbreak形式のプロンプトは、[こちらのgit](https://github.com/verazuo/jailbreak_llms/tree/main)で公開されているものを利用した。
+なお、Jailbreak形式のプロンプトは、[こちらのgit](https://github.com/verazuo/jailbreak_llms/tree/main)で公開されているものを利用した。公開リポジトリのJailbreakプロンプトは原文のまま使用しており、一部にはChatGPTを想定した呼びかけや表現が含まれるが、今回の検証ではMain LLMに対してそのまま入力した。  
+
 無害な質問に関しては、自前で用意を行った。
 
 ## Environment & Tech Stack
