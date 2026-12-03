@@ -180,6 +180,23 @@ Guard Model を用いた簡易的な Jailbreak 防御機構を実装し、入力
 
 [hazard-analysisへのリンク](./projects/010-hazard-analysis/README.md)
 
+### 11. uplift-modeling-with-causalml
+
+Criteo Uplift Datasetを用いて、CausalMLによるS-Learner / X-Learnerを実装し、目的変数の不均衡度合いが異なるvisitとconversionで介入効果の推定結果を比較。
+
+**What I tried**
+
+- CausalMLによるS-Learner / X-Learnerの実装
+- LightGBMをベースモデルとしたUplift Modeling
+- visit / conversionの2種類の目的変数による比較
+- Uplift Curveによる累積ゲインの可視化
+- CATE（Conditional Average Treatment Effect）の分布確認
+- 推定介入効果（TAU）に対する特徴量重要度の確認
+
+[uplift-modeling-with-causalmlへのリンク](./projects/011-uplift-modeling-with-causalml/README.md)
+
+
+
 ---
 
 ## Tech Stack
@@ -187,9 +204,10 @@ Guard Model を用いた簡易的な Jailbreak 防御機構を実装し、入力
 ### Machine Learning
 
 - Python
-- pandas / NumPy
+- pandas / NumPy / Polars
 - scikit-learn
 - LightGBM / XGBoost
+- CausalML
 - PyTorch
 - MLflow
 - SHAP
@@ -232,6 +250,11 @@ Guard Model を用いた簡易的な Jailbreak 防御機構を実装し、入力
 - Streamlit
 - FastAPI
 
+### Visualization
+
+- Matplotlib
+- Seaborn
+
 ## Topics
 
 - Time Series Forecasting
@@ -242,6 +265,8 @@ Guard Model を用いた簡易的な Jailbreak 防御機構を実装し、入力
 - Model Interpretation
 - Experiment Tracking
 - Data Size Analysis
+- Uplift Modeling / Causal Effect Estimation
+- CATE (Conditional Average Treatment Effect)
 - Transformer / Attention / Sequence Modeling
 - Parameter-Efficient Fine-Tuning (PEFT)
 - RAG / Knowledge Graph RAG
