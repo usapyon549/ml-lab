@@ -195,6 +195,22 @@ Criteo Uplift Datasetを用いて、CausalMLによるS-Learner / X-Learnerを実
 
 [uplift-modeling-with-causalmlへのリンク](./projects/011-uplift-modeling-with-causalml/README.md)
 
+### 12. seed-sensitivity-in-transfer-learning
+
+EuroSAT Datasetを用いて、転移学習における乱数シード（Random Seed）の違いが評価指標に与える影響を検証した実験。
+
+**What I tried**
+
+- EuroSATを用いた画像分類
+- ImageNet事前学習済みResNet50による転移学習
+- 畳み込み層の重みを固定した特徴抽出
+- 100種類のRandom Seedによる繰り返し学習
+- SeedごとのClassification Reportの保存
+- クラスごとのF1-scoreの分布比較
+- Macro Average F1-scoreの分布確認
+
+[seed-sensitivity-in-transfer-learningへのリンク](./projects/012-seed-sensitivity-in-transfer-learning/README.md)
+
 
 
 ---
@@ -209,6 +225,7 @@ Criteo Uplift Datasetを用いて、CausalMLによるS-Learner / X-Learnerを実
 - LightGBM / XGBoost
 - CausalML
 - PyTorch
+- TensorFlow / Keras
 - MLflow
 - SHAP
 
@@ -259,9 +276,12 @@ Criteo Uplift Datasetを用いて、CausalMLによるS-Learner / X-Learnerを実
 
 - Time Series Forecasting
 - Binary / Multiclass Classification
+- Image Classification
 - Class Imbalance Handling
 - Feature Engineering / Feature Scaling / Feature Selection
 - Ensemble Learning
+- Transfer Learning / Feature Extraction
+- Model Evaluation / Seed Sensitivity Analysis
 - Model Interpretation
 - Experiment Tracking
 - Data Size Analysis
