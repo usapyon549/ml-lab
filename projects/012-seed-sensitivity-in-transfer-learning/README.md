@@ -208,7 +208,7 @@ Macro Average F1-scoreは、クラスごとのF1-scoreを平均した指標で�
 
 - Python
 - TensorFlow / Keras
-- PyTorch / torchvision
+- torchvision
 - scikit-learn
 - NumPy / pandas
 - Matplotlib
